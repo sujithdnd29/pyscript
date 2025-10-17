@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Addition</title>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.1/full/pyodide.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: #1e1e2f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #eee;
+        }
+
+        .calculator {
+            background: #2c2c3a;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 0 20px #00f6ff, 0 10px 40px rgba(0, 246, 255, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .calculator h1 {
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: #00f6ff;
+            text-shadow: 0 0 10px #00f6ff;
+        }
+
+        input {
+            padding: 15px;
+            margin: 10px 0;
+            width: 80%;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: #1e1e2f;
+            color: #fff;
+            box-shadow: inset 0 0 5px rgba(0, 246, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00f6ff;
+        }
+
+        button {
+            padding: 15px 30px;
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1e1e2f;
+            background: #00f6ff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px #00f6ff;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00f6ff, 0 0 50px rgba(0, 246, 255, 0.2);
+        }
+
+        h2 {
+            margin-top: 25px;
+            font-weight: normal;
+            color: #00f6ff;
+            text-shadow: 0 0 5px #00f6ff;
+        }
+
+        #result {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>🌌 Addition 🧮</h1>
+        <input type="number" id="num1" placeholder="First number">
+        <input type="number" id="num2" placeholder="Second number">
+        <br>
+        <button onclick="addNumbers()">➕ Add</button>
+        <h2>Result: <span id="result">–</span></h2>
+    </div>
+
+    <script>
+        let pyodideReady = loadPyodide();
+
+        async function addNumbers() {
+            let pyodide = await pyodideReady;
+            let num1 = document.getElementById("num1").value || "0";
+            let num2 = document.getElementById("num2").value || "0";
+
+            let code = `
+def add(a, b):
+    return a + b
+
+add(float(${num1}), float(${num2}))
+      `;
+            let result = await pyodide.runPythonAsync(code);
+            document.getElementById("result").textContent = result;
+        }
+    </script>
+</body>
+
+</html>
